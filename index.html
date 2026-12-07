@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <!-- Primary Meta Tags -->
-  <meta name="title" content="Depth Image-Based Rendering of Non-Lambertian Content in MPEG Immersive Video - Sarah Fachada, Daniele Bonatto, Yupeng Xie, Patrice Rondao Alface, Mehrdad Teratani, Gauthier Lafruit">
-  <meta name="description" content="In the context of the development of MPEG-I standard for immersive video compression ISO/IEC 23090-12 (MIV), the need of handling scenes with non-Lambertian...">
+  <meta name="title" content="Rendering non-Lambertian Objects - LISA-VR">
+  <meta name="description" content="View synthesis of reflective and refractive objects with non-Lambertian maps: Bezier and polynomial maps, and their use in MPEG Immersive Video.">
   <meta name="author" content="Sarah Fachada, Daniele Bonatto, Yupeng Xie, Patrice Rondao Alface, Mehrdad Teratani, Gauthier Lafruit">
   <meta name="robots" content="index, follow">
   <meta name="language" content="English">
@@ -14,8 +14,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="LISA-VR, Université Libre de Bruxelles">
-  <meta property="og:title" content="Depth Image-Based Rendering of Non-Lambertian Content in MPEG Immersive Video">
-  <meta property="og:description" content="In the context of the development of MPEG-I standard for immersive video compression ISO/IEC 23090-12 (MIV), the need of handling scenes with non-Lambertian...">
+  <meta property="og:title" content="Rendering non-Lambertian Objects">
+  <meta property="og:description" content="View synthesis of reflective and refractive objects with non-Lambertian maps: Bezier and polynomial maps, and their use in MPEG Immersive Video.">
   <meta property="og:url" content="https://lisa-vr.github.io/NonLambertianDIBR/">
 
   <!-- Academic/Research Specific -->
@@ -31,7 +31,7 @@
   <meta name="citation_pdf_url" content="https://dipot.ulb.ac.be/dspace/bitstream/2013/334464/3/IC3D-nonLambertian.pdf">
 
   <meta name="theme-color" content="#2563eb">
-  <title>Depth Image-Based Rendering of Non-Lambertian Content in MPEG Immersive Video</title>
+  <title>Rendering non-Lambertian Objects</title>
 
   <link rel="icon" type="image/png" href="static/images/favicon-ulb.png">
   <link rel="apple-touch-icon" href="static/images/favicon-ulb.png">
@@ -63,6 +63,19 @@
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script defer src="static/js/index.js"></script>
   
+  <style>
+    .hero .hero-body { padding-top: 5.5rem; }
+    @media (min-width: 1024px) {
+      .paper-column .publication-title { min-height: 5.2em; }
+      .paper-authors { min-height: 7em; }
+    }
+    .paper-tag { font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+    .paper-tag a, .content a.text-link { color: #2563eb; text-decoration: underline; }
+    .abstract-text { font-size: 0.92rem; }
+    .equation { overflow-x: auto; overflow-y: hidden; margin-bottom: 1.25rem; }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
 </head>
 <body>
 
@@ -173,147 +186,257 @@
   <main id="main-content">
   <section class="hero">
     <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">Depth Image-Based Rendering of Non-Lambertian Content in MPEG Immersive Video</h1>
-            <div class="is-size-5 publication-authors">
-              <span class="author-block"><a href="https://orcid.org/0000-0003-1667-8177" target="_blank">Sarah Fachada</a><sup>1</sup>,</span>
-              <span class="author-block"><a href="https://orcid.org/0000-0001-6502-5354" target="_blank">Daniele Bonatto</a><sup>1</sup>,</span>
-              <span class="author-block"><a href="https://orcid.org/0000-0001-8704-5575" target="_blank">Yupeng Xie</a><sup>1</sup>,</span>
-              <span class="author-block"><a href="https://orcid.org/0000-0002-5402-6180" target="_blank">Patrice Rondao Alface</a><sup>2</sup>,</span>
-              <span class="author-block"><a href="https://orcid.org/0000-0001-9332-1409" target="_blank">Mehrdad Teratani</a><sup>1</sup>,</span>
-              <span class="author-block"><a href="https://orcid.org/0000-0002-2349-1936" target="_blank">Gauthier Lafruit</a><sup>1</sup></span>
-            </div>
-            <div class="is-size-5 publication-authors">
-              <span class="author-block"><sup>1</sup>Laboratory of Image Synthesis and Analysis (LISA), Université Libre de Bruxelles (ULB), Belgium<br><sup>2</sup>Nokia Bell Labs, Antwerp, Belgium<br><a href="https://doi.org/10.1109/IC3D53758.2021.9687263" target="_blank">International Conference on 3D Immersion (IC3D), 2021</a></span>
-            </div>
-            <div class="column has-text-centered">
-              <div class="publication-links">
-              <span class="link-block">
-                <a href="https://dipot.ulb.ac.be/dspace/bitstream/2013/334464/3/IC3D-nonLambertian.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                  <span>Paper</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a class="external-link button is-normal is-rounded is-dark" aria-disabled="true" style="cursor: default; opacity: 0.6">
-                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                  <span>Supplementary (Coming Soon)</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a class="external-link button is-normal is-rounded is-dark" aria-disabled="true" style="cursor: default; opacity: 0.6">
-                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                  <span>Poster (Coming Soon)</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a class="external-link button is-normal is-rounded is-dark" aria-disabled="true" style="cursor: default; opacity: 0.6">
-                  <span class="icon"><i class="fab fa-github"></i></span>
-                  <span>Code (Coming Soon)</span>
-                </a>
-              </span>
-              </div>
-            </div>
-          </div>
+      <div class="container is-max-widescreen has-text-centered">
+        <div class="columns is-desktop">
+      <div class="column paper-column">
+        <p class="paper-tag"><a href="#maps">Non-Lambertian maps</a></p>
+        <h1 class="title is-4 publication-title">Light Field Rendering for non-Lambertian Objects</h1>
+        <div class="publication-authors paper-authors">
+          <span class="author-block"><a href="https://orcid.org/0000-0003-1667-8177" target="_blank">Sarah Fachada</a>,</span>
+          <span class="author-block"><a href="https://orcid.org/0000-0001-6502-5354" target="_blank">Daniele Bonatto</a>,</span>
+          <span class="author-block"><a href="https://orcid.org/0000-0001-9332-1409" target="_blank">Mehrdad Teratani</a>,</span>
+          <span class="author-block"><a href="https://orcid.org/0000-0002-2349-1936" target="_blank">Gauthier Lafruit</a></span>
         </div>
+        <p><a href="https://doi.org/10.2352/ISSN.2470-1173.2021.2.SDA-054" target="_blank">Electronic Imaging 2021</a></p>
+        <div class="publication-links">
+          <span class="link-block">
+            <a href="https://dipot.ulb.ac.be/dspace/bitstream/2013/318963/4/published.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fas fa-file-pdf"></i></span>
+              <span>Paper</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a href="https://zenodo.org/records/4488243" target="_blank" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fas fa-database"></i></span>
+              <span>Dataset</span>
+            </a>
+          </span>
+        </div>
+      </div>
+      <div class="column paper-column">
+        <p class="paper-tag"><a href="#polynomials">Polynomial maps</a></p>
+        <h1 class="title is-4 publication-title">Polynomial Image-Based Rendering for non-Lambertian Objects</h1>
+        <div class="publication-authors paper-authors">
+          <span class="author-block"><a href="https://orcid.org/0000-0003-1667-8177" target="_blank">Sarah Fachada</a>,</span>
+          <span class="author-block"><a href="https://orcid.org/0000-0001-6502-5354" target="_blank">Daniele Bonatto</a>,</span>
+          <span class="author-block"><a href="https://orcid.org/0000-0001-9332-1409" target="_blank">Mehrdad Teratani</a>,</span>
+          <span class="author-block"><a href="https://orcid.org/0000-0002-2349-1936" target="_blank">Gauthier Lafruit</a></span>
+        </div>
+        <p><a href="https://doi.org/10.1109/VCIP53242.2021.9675371" target="_blank">VCIP 2021</a></p>
+        <div class="publication-links">
+          <span class="link-block">
+            <a href="https://dipot.ulb.ac.be/dspace/bitstream/2013/331073/3/VCIP2021_preprint_dipot.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fas fa-file-pdf"></i></span>
+              <span>Paper</span>
+            </a>
+          </span>
+        </div>
+      </div>
+      <div class="column paper-column">
+        <p class="paper-tag"><a href="#miv">MPEG Immersive Video</a></p>
+        <h1 class="title is-4 publication-title">Depth Image-Based Rendering of Non-Lambertian Content in MPEG Immersive Video</h1>
+        <div class="publication-authors paper-authors">
+          <span class="author-block"><a href="https://orcid.org/0000-0003-1667-8177" target="_blank">Sarah Fachada</a><sup>1</sup>,</span>
+          <span class="author-block"><a href="https://orcid.org/0000-0001-6502-5354" target="_blank">Daniele Bonatto</a><sup>1</sup>,</span>
+          <span class="author-block"><a href="https://orcid.org/0000-0001-8704-5575" target="_blank">Yupeng Xie</a><sup>1</sup>,</span>
+          <span class="author-block"><a href="https://orcid.org/0000-0002-5402-6180" target="_blank">Patrice Rondao Alface</a><sup>2</sup>,</span>
+          <span class="author-block"><a href="https://orcid.org/0000-0001-9332-1409" target="_blank">Mehrdad Teratani</a><sup>1</sup>,</span>
+          <span class="author-block"><a href="https://orcid.org/0000-0002-2349-1936" target="_blank">Gauthier Lafruit</a><sup>1</sup></span>
+        </div>
+        <p><a href="https://doi.org/10.1109/IC3D53758.2021.9687263" target="_blank">IC3D 2021</a></p>
+        <div class="publication-links">
+          <span class="link-block">
+            <a href="https://dipot.ulb.ac.be/dspace/bitstream/2013/334464/3/IC3D-nonLambertian.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fas fa-file-pdf"></i></span>
+              <span>Paper</span>
+            </a>
+          </span>
+        </div>
+      </div>
+        </div>
+        <p><sup>1</sup>Laboratory of Image Synthesis and Analysis (LISA), Université Libre de Bruxelles (ULB), Belgium<br><sup>2</sup>Nokia Bell Labs, Antwerp, Belgium</p>
       </div>
     </div>
   </section>
 
 <!-- Paper abstract -->
 <section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>In the context of the development of MPEG-I standard for immersive video compression ISO/IEC 23090-12 (MIV), the need of handling scenes with non-Lambertian materials arose. This class of material is omnipresent in natural scenes, but violates all the assumptions on which depth image-based rendering (DIBR) is based. In this paper, we present a view-synthesizer designed to handle non-Lambertian objects with DIBR, replacing the classical depth maps by multi-coefficients non-Lambertian maps. We report the results of the exploration experiments on Future MIV designed to test this rendering method against the classical DIBR approaches, and demonstrate promising results on all the tested sequences.</p>
-        </div>
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 has-text-centered">Abstracts</h2>
+    <div class="columns is-desktop">
+      <div class="column">
+        <h3 class="title is-5 has-text-centered">Electronic Imaging 2021</h3>
+        <div class="content abstract-text"><p>In this paper we propose a solution for view synthesis of scenes presenting highly non-Lambertian objects. While Image-Based Rendering methods can easily render diffuse materials given only their depth, non-Lambertian objects present non-linear displacements of their features, characterized by curved lines in epipolar plane images. Hence, we propose to replace the depth maps used for rendering new viewpoints by a more complex “non-Lambertian map” describing the light field’s behavior. In a 4D light field, diffuse features are linearly displaced following their disparity, but non-Lambertian feature can follow any trajectory and need to be approximated by non-Lambertian maps. We compute those maps from nine input images using Bezier or polynomial interpolation. After the map computation, a classical Image-Based Rendering method is applied to warp the input images to novel viewpoints.</p></div>
+      </div>
+      <div class="column">
+        <h3 class="title is-5 has-text-centered">VCIP 2021</h3>
+        <div class="content abstract-text"><p>Non-Lambertian objects present an aspect which depends on the viewer’s position towards the surrounding scene. Contrary to diffuse objects, their features move non-linearly with the camera, preventing rendering them with existing Depth Image-Based Rendering (DIBR) approaches, or to triangulate their surface with Structure-from-Motion (SfM). In this paper, we propose an extension of the DIBR paradigm to describe these non-linearities, by replacing the depth maps by more complete multi-channel “non-Lambertian maps”, without attempting a 3D reconstruction of the scene. We provide a study of the importance of each coefficient of the proposed map, measuring the trade-off between visual quality and data volume to optimally render non-Lambertian objects. We compare our method to other state-of-the-art image based rendering methods and outperform them with promising subjective and objective results on a challenging dataset.</p></div>
+      </div>
+      <div class="column">
+        <h3 class="title is-5 has-text-centered">IC3D 2021</h3>
+        <div class="content abstract-text"><p>In the context of the development of MPEG-I standard for immersive video compression ISO/IEC 23090-12 (MIV), the need of handling scenes with non-Lambertian materials arose. This class of material is omnipresent in natural scenes, but violates all the assumptions on which depth image-based rendering (DIBR) is based. In this paper, we present a view-synthesizer designed to handle non-Lambertian objects with DIBR, replacing the classical depth maps by multi-coefficients non-Lambertian maps. We report the results of the exploration experiments on Future MIV designed to test this rendering method against the classical DIBR approaches, and demonstrate promising results on all the tested sequences.</p></div>
       </div>
     </div>
   </div>
 </section>
 <!-- End paper abstract -->
 
-<!-- Related publications -->
-<section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Related Publications</h2>
-        <div class="box">
-          <h3 class="title is-5">Polynomial Image-Based Rendering for non-Lambertian Objects</h3>
-          <p class="publication-authors"><span class="author-block"><a href="https://orcid.org/0000-0003-1667-8177" target="_blank">Sarah Fachada</a>,</span>
-              <span class="author-block"><a href="https://orcid.org/0000-0001-6502-5354" target="_blank">Daniele Bonatto</a>,</span>
-              <span class="author-block"><a href="https://orcid.org/0000-0001-9332-1409" target="_blank">Mehrdad Teratani</a>,</span>
-              <span class="author-block"><a href="https://orcid.org/0000-0002-2349-1936" target="_blank">Gauthier Lafruit</a></span></p>
-          <p><a href="https://doi.org/10.1109/VCIP53242.2021.9675371" target="_blank">International Conference on Visual Communications and Image Processing (VCIP), 2021</a></p>
-          <div class="content has-text-justified"><p>Non-Lambertian objects present an aspect which depends on the viewer’s position towards the surrounding scene. Contrary to diffuse objects, their features move non-linearly with the camera, preventing rendering them with existing Depth Image-Based Rendering (DIBR) approaches, or to triangulate their surface with Structure-from-Motion (SfM). In this paper, we propose an extension of the DIBR paradigm to describe these non-linearities, by replacing the depth maps by more complete multi-channel “non-Lambertian maps”, without attempting a 3D reconstruction of the scene. We provide a study of the importance of each coefficient of the proposed map, measuring the trade-off between visual quality and data volume to optimally render non-Lambertian objects. We compare our method to other state-of-the-art image based rendering methods and outperform them with promising subjective and objective results on a challenging dataset.</p></div>
-          <div class="publication-links">
-              <span class="link-block">
-                <a href="https://dipot.ulb.ac.be/dspace/bitstream/2013/331073/3/VCIP2021_preprint_dipot.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                  <span>Paper</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a class="external-link button is-normal is-rounded is-dark" aria-disabled="true" style="cursor: default; opacity: 0.6">
-                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                  <span>Supplementary (Coming Soon)</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a class="external-link button is-normal is-rounded is-dark" aria-disabled="true" style="cursor: default; opacity: 0.6">
-                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                  <span>Poster (Coming Soon)</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a class="external-link button is-normal is-rounded is-dark" aria-disabled="true" style="cursor: default; opacity: 0.6">
-                  <span class="icon"><i class="fab fa-github"></i></span>
-                  <span>Code (Coming Soon)</span>
-                </a>
-              </span>
-          </div>
-        </div>
-        <div class="box">
-          <h3 class="title is-5">Light Field Rendering for non-Lambertian Objects</h3>
-          <p class="publication-authors"><span class="author-block"><a href="https://orcid.org/0000-0003-1667-8177" target="_blank">Sarah Fachada</a>,</span>
-              <span class="author-block"><a href="https://orcid.org/0000-0001-6502-5354" target="_blank">Daniele Bonatto</a>,</span>
-              <span class="author-block"><a href="https://orcid.org/0000-0001-9332-1409" target="_blank">Mehrdad Teratani</a>,</span>
-              <span class="author-block"><a href="https://orcid.org/0000-0002-2349-1936" target="_blank">Gauthier Lafruit</a></span></p>
-          <p><a href="https://doi.org/10.2352/ISSN.2470-1173.2021.2.SDA-054" target="_blank">IS&amp;T International Symposium on Electronic Imaging, 2021</a></p>
-          <div class="content has-text-justified"><p>In this paper we propose a solution for view synthesis of scenes presenting highly non-Lambertian objects. While Image-Based Rendering methods can easily render diffuse materials given only their depth, non-Lambertian objects present non-linear displacements of their features, characterized by curved lines in epipolar plane images. Hence, we propose to replace the depth maps used for rendering new viewpoints by a more complex “non-Lambertian map” describing the light field’s behavior. In a 4D light field, diffuse features are linearly displaced following their disparity, but non-Lambertian feature can follow any trajectory and need to be approximated by non-Lambertian maps. We compute those maps from nine input images using Bezier or polynomial interpolation. After the map computation, a classical Image-Based Rendering method is applied to warp the input images to novel viewpoints.</p></div>
-          <div class="publication-links">
-              <span class="link-block">
-                <a href="https://dipot.ulb.ac.be/dspace/bitstream/2013/318963/4/published.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                  <span>Paper</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a class="external-link button is-normal is-rounded is-dark" aria-disabled="true" style="cursor: default; opacity: 0.6">
-                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                  <span>Supplementary (Coming Soon)</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a class="external-link button is-normal is-rounded is-dark" aria-disabled="true" style="cursor: default; opacity: 0.6">
-                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                  <span>Poster (Coming Soon)</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a class="external-link button is-normal is-rounded is-dark" aria-disabled="true" style="cursor: default; opacity: 0.6">
-                  <span class="icon"><i class="fab fa-github"></i></span>
-                  <span>Code (Coming Soon)</span>
-                </a>
-              </span>
-          </div>
-        </div>
+<section class="section" id="idea">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">From Depth Maps to Non-Lambertian Maps</h2>
+    <p class="has-text-justified">Depth image-based rendering (DIBR) creates a new viewpoint by warping input views according to their depth. For a diffuse object, the displacement (<em>u</em>, <em>v</em>) of a pixel for a camera displacement (<em>x</em>, <em>y</em>) depends only on its depth <em>d</em> and the focal length <em>f</em>:</p>
+    <div class="equation">\[ \frac{\partial u}{\partial x} = \frac{\partial v}{\partial y} = \frac{f}{d}, \qquad \frac{\partial u}{\partial y} = \frac{\partial v}{\partial x} = 0. \]</div>
+    <p class="has-text-justified">Reflective and refractive objects break these relations: their features also depend on the shape of the object, its refraction index and the surrounding scene, and they follow curved paths in epipolar plane images (EPI). The three papers replace the depth of these objects by a <em>non-Lambertian map</em>, which describes how each pixel moves with the camera, without reconstructing the 3D scene.</p>
+    <figure class="has-text-centered">
+      <img src="static/images/paper/ei_epi.jpg" alt="Epipolar plane images of diffuse cards and of a crystal ball" style="width: 100%; max-width: 640px" loading="lazy">
+      <figcaption>Diffuse features (cards, dotted red) form straight lines in the EPI; non-Lambertian features (crystal ball, blue) do not.</figcaption>
+    </figure>
+    <div class="table-container">
+      <table class="table is-narrow is-bordered" style="margin: 0 auto; width: auto">
+        <thead><tr><th></th><th>Electronic Imaging 2021</th><th>VCIP 2021</th><th>IC3D 2021</th></tr></thead>
+        <tbody>
+          <tr><th>Non-Lambertian map</th><td>Bezier triangles or polynomials</td><td>polynomials of degree 1 to 3</td><td>polynomials of degree 1 to 3</td></tr>
+          <tr><th>Studies</th><td>how to describe the pixel motion</td><td>which coefficients and precision are needed</td><td>the behaviour on MPEG-I test sequences</td></tr>
+          <tr><th>Compared with</th><td>depth maps, linear maps</td><td>NeRF, LLFF, shearlet transform</td><td>ground truth and estimated depth maps</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
-<!-- End related publications -->
+
+<section class="section hero is-light" id="maps">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Describing the Motion of Non-Lambertian Features</h2>
+    <p class="has-text-justified">The method has three steps: detect the non-Lambertian objects, compute their maps, and render.</p>
+    <figure class="has-text-centered">
+      <img src="static/images/paper/ei_pipeline.png" alt="Detection, map estimation and rendering steps" style="width: 100%; max-width: 520px" loading="lazy">
+      <figcaption>The three steps and the cameras used in each of them.</figcaption>
+    </figure>
+    <h3 class="title is-4">Detection</h3>
+    <p class="has-text-justified">Features that do not satisfy the diffuse relations are detected as non-Lambertian. Three close cameras (a reference, one shifted horizontally and one vertically) give the four partial derivatives.</p>
+    <figure class="has-text-centered">
+      <img src="static/images/paper/ei_detection.jpg" alt="Partial derivatives and segmentation of a non-Lambertian object" style="width: 100%; max-width: 420px" loading="lazy">
+      <figcaption>(a) Non-Lambertian object, (b) partial derivatives, (c) segmentation from one constraint, (d) from the four derivatives.</figcaption>
+    </figure>
+    <h3 class="title is-4">Maps</h3>
+    <p class="has-text-justified">Derivatives only describe the motion locally. To cover larger camera movements, correspondences between distant views are used, with one of two models. The first is a <em>Bezier triangle</em> in the 4D light field, whose control points follow from three points and their derivatives:</p>
+    <div class="equation">\[ P(s,t,u) = s^2 P_0 + t^2 P_1 + u^2 P_2 + 2st\,P_{01} + 2su\,P_{02} + 2tu\,P_{12}, \qquad s+t+u = 1. \]</div>
+    <p class="has-text-justified">The second writes the pixel position as a <em>polynomial</em> of the camera position, solved from nine views by singular value decomposition:</p>
+    <div class="equation">\[ (u,v) = \sum_{i+j \le 3} a_{ij}\, x^i y^j. \]</div>
+    <p class="has-text-justified">Rendering follows the Reference View Synthesizer (RVS), with the depth map replaced by these coefficients. The polynomial maps keep real-time rendering, while the Bezier maps need an iterative solver and take several seconds.</p>
+    <h3 class="title is-4">Results</h3>
+    <p class="has-text-justified">The methods are tested on the Stanford <em>Tarot and crystal ball</em> light field and on a synthetic scene with a refractive object, the <a href="https://zenodo.org/records/4488243" target="_blank" class="text-link">Transparent Magritte sequence</a>. A single input view is warped to the target position.</p>
+    <figure class="has-text-centered">
+      <img src="static/images/paper/ei_results_natural.jpg" alt="Views, EPI and error maps on the natural dataset" style="width: 100%; max-width: 900px" loading="lazy">
+      <figcaption>Natural dataset: synthesized views, EPI and error maps.</figcaption>
+    </figure>
+    <figure class="has-text-centered">
+      <img src="static/images/paper/ei_results_synthetic.jpg" alt="Views, EPI and error maps on the synthetic dataset" style="width: 100%; max-width: 900px" loading="lazy">
+      <figcaption>Synthetic dataset: synthesized views, EPI and error maps.</figcaption>
+    </figure>
+    <p class="has-text-justified">Depth maps only produce straight lines in the EPI. The polynomial maps give the lowest error and the most faithful EPI; the Bezier maps are noisier.</p>
+  </div>
+</section>
+
+<section class="section" id="polynomials">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">How Many Coefficients, and How Precise?</h2>
+    <p class="has-text-justified">A pixel (<em>u</em><sub>0</sub>, <em>v</em><sub>0</sub>) seen by the camera at (<em>x</em><sub>0</sub>, <em>y</em><sub>0</sub>) moves according to two polynomials of degree <em>n</em>:</p>
+    <div class="equation">\[ u(x,y) = P_{u_0}(x-x_0,\, y-y_0) + u_0, \qquad v(x,y) = P_{v_0}(x-x_0,\, y-y_0) + v_0, \]</div>
+    <div class="equation">\[ P_{u_0}(x,y) = \sum_{0 < i+j \le n} \alpha_{i,j}\, x^i y^j, \qquad P_{v_0}(x,y) = \sum_{0 < i+j \le n} \beta_{i,j}\, x^i y^j. \]</div>
+    <p class="has-text-justified">The map is a generalized depth map: a diffuse object is the degree 1 case, while degrees 1, 2 and 3 need 4, 10 and 18 coefficients. They are only needed in the non-Lambertian areas.</p>
+    <h3 class="title is-4">Comparison with other methods</h3>
+    <p class="has-text-justified">The test scene is a 21×21 camera array with large baseline and refracted textures. From 5×5 input views, all the views of a 16×16 subset are synthesized. The mask restricts the PSNR to the non-Lambertian object.</p>
+    <div class="table-container">
+      <table class="table is-narrow is-bordered" style="margin: 0 auto; width: auto">
+        <thead><tr><th>Method (rendering resolution)</th><th>PSNR</th><th>PSNR (mask)</th><th>IV-PSNR</th><th>MS-SSIM</th></tr></thead>
+        <tbody>
+          <tr><th>Proposed</th><td><strong>25.05</strong></td><td><strong>20.74</strong></td><td><strong>33.94</strong></td><td><strong>0.9018</strong></td></tr>
+          <tr><th>NeRF</th><td>23.38</td><td>19.14</td><td>30.56</td><td>0.8264</td></tr>
+          <tr><th>LLFF</th><td>22.85</td><td>18.73</td><td>30.29</td><td>0.8135</td></tr>
+          <tr><th>Shearlet</th><td>20.93</td><td>19.60</td><td>27.34</td><td>0.7270</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="has-text-justified">These values are at the resolution of the dataset. Evaluated at their own rendering resolution, NeRF and LLFF (1000×1000) and the shearlet transform (512×512) reach 24.93, 24.18 and 21.79 dB.</p>
+    <figure class="has-text-centered">
+      <img src="static/images/paper/vcip_comparison.jpg" alt="Central view, details and EPI for each method" style="width: 100%; max-width: 760px" loading="lazy">
+      <figcaption>Central view, zoomed details and reconstructed EPI for each method.</figcaption>
+    </figure>
+    <h3 class="title is-4">Degree of the polynomial</h3>
+    <div class="table-container">
+      <table class="table is-narrow is-bordered" style="margin: 0 auto; width: auto">
+        <thead><tr><th>Model</th><th>Coefficients</th><th>PSNR</th><th>PSNR (mask)</th><th>IV-PSNR</th><th>MS-SSIM</th></tr></thead>
+        <tbody>
+          <tr><th>Degree 3</th><td>18</td><td><strong>25.05</strong></td><td><strong>20.74</strong></td><td>33.94</td><td><strong>0.9018</strong></td></tr>
+          <tr><th>Degree 2</th><td>10</td><td>24.81</td><td>20.31</td><td><strong>34.11</strong></td><td>0.8944</td></tr>
+          <tr><th>Degree 1</th><td>4</td><td>24.38</td><td>19.87</td><td>33.17</td><td>0.8882</td></tr>
+          <tr><th>DIBR (depth)</th><td>1</td><td>23.64</td><td>17.47</td><td>31.68</td><td>0.8753</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="has-text-justified">Around 10 coefficients are enough for good quality: degree 3 is only slightly sharper than degree 2.</p>
+    <figure class="has-text-centered">
+      <img src="static/images/paper/vcip_degrees.jpg" alt="Details for degree 3, degree 2 and a reduced model" style="width: 100%; max-width: 520px" loading="lazy">
+      <figcaption>Details with degree 3, degree 2 and a 10-coefficient subset of degree 3 (model 2).</figcaption>
+    </figure>
+    <h3 class="title is-4">Quantization</h3>
+    <div class="table-container">
+      <table class="table is-narrow is-bordered" style="margin: 0 auto; width: auto">
+        <thead><tr><th>Bits per coefficient</th><th>32 (float)</th><th>16</th><th>10</th><th>8</th><th>6</th><th>4</th></tr></thead>
+        <tbody>
+          <tr><th>PSNR</th><td>25.05</td><td>25.05</td><td>25.06</td><td>24.96</td><td>24.12</td><td>21.70</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="has-text-justified">The coefficient maps can be stored on 10 bits without significant loss.</p>
+    <figure class="has-text-centered">
+      <img src="static/images/paper/vcip_quantization.jpg" alt="Details with 10, 8 and 6 bit coefficients" style="width: 100%; max-width: 520px" loading="lazy">
+      <figcaption>Details with coefficients quantized on 10, 8 and 6 bits.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section hero is-light" id="miv">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Non-Lambertian Content in MPEG Immersive Video</h2>
+    <p class="has-text-justified">In the MPEG-I exploration experiments for immersive video, this rendering is part of RVS 4.0. Diffuse objects are still rendered with depth maps, which also handle the occlusions, and a mask selects the non-Lambertian objects rendered with polynomial maps.</p>
+    <figure class="has-text-centered">
+      <img src="static/images/paper/ic3d_sequences.jpg" alt="The four test sequences" style="width: 100%; max-width: 560px" loading="lazy">
+      <figcaption>Test sequences: glossy car and transparent showcase, planar and curved mirrors, reflective and refractive balls. (a), (b) courtesy of InterDigital.</figcaption>
+    </figure>
+    <p class="has-text-justified">Three kinds of maps are compared: ground truth depth, depth estimated with IVDE, and polynomial maps for the non-Lambertian objects (one coefficient for Cadillac and Mirror, four for Magritte Mirror and eighteen for Magritte Transparent).</p>
+    <div class="table-container">
+      <table class="table is-narrow is-bordered" style="margin: 0 auto; width: auto">
+        <thead><tr><th>PSNR / IV-PSNR (dB)</th><th>Ground truth depth</th><th>Estimated depth</th><th>Polynomial maps</th></tr></thead>
+        <tbody>
+          <tr><th>Cadillac</th><td><strong>28.35</strong> / <strong>34.16</strong></td><td>20.40 / 24.90</td><td>26.43 / 32.07</td></tr>
+          <tr><th>Mirror</th><td>25.47 / 30.11</td><td><strong>26.40</strong> / <strong>32.34</strong></td><td>25.54 / 31.40</td></tr>
+          <tr><th>Magritte Transparent</th><td>30.66 / 36.92</td><td>25.18 / 31.68</td><td><strong>31.12</strong> / <strong>40.34</strong></td></tr>
+          <tr><th>Magritte Mirror</th><td>31.30 / 36.74</td><td>25.97 / 32.81</td><td><strong>33.76</strong> / <strong>41.64</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="has-text-justified">The best map depends on the object. Polynomial maps are best on the fully reflective and refractive balls. On the semi-reflections of Cadillac, ground truth depth scores higher, although the polynomial maps render the reflections on the car hood more consistently.</p>
+    <figure class="has-text-centered">
+      <img src="static/images/paper/ic3d_magritte.jpg" alt="Magritte details for each kind of map" style="width: 100%; max-width: 900px" loading="lazy">
+      <figcaption>Magritte Mirror (top) and Magritte Transparent (bottom).</figcaption>
+    </figure>
+    <p class="has-text-justified">A planar mirror behaves like a window onto objects behind it, so the depth of its surface causes ghosting. The apparent disparity, together with the physical depth of the mirror, solves this.</p>
+    <figure class="has-text-centered">
+      <img src="static/images/paper/ic3d_mirror_depth.jpg" alt="Ground truth and estimated depth maps of the mirror sequence" style="width: 100%; max-width: 420px" loading="lazy">
+      <figcaption>Mirror: the geometry (a) differs from the perceived disparity (b).</figcaption>
+    </figure>
+    <figure class="has-text-centered">
+      <img src="static/images/paper/ic3d_mirror.jpg" alt="Mirror details for each kind of map" style="width: 100%; max-width: 900px" loading="lazy">
+      <figcaption>Mirror sequence. Courtesy of InterDigital.</figcaption>
+    </figure>
+    <figure class="has-text-centered">
+      <img src="static/images/paper/ic3d_cadillac.jpg" alt="Cadillac details for each kind of map" style="width: 100%; max-width: 900px" loading="lazy">
+      <figcaption>Cadillac sequence. Courtesy of InterDigital.</figcaption>
+    </figure>
+  </div>
+</section>
 
 <!-- Acknowledgments -->
 <section class="section" id="Acknowledgments">
@@ -334,14 +457,16 @@
           <span class="copy-text">Copy</span>
         </button>
       </div>
-      <pre id="bibtex-code"><code>@inproceedings{fachada2021nonlambertiandibr,
-  title     = {Depth Image-Based Rendering of Non-Lambertian Content in MPEG Immersive Video},
-  author    = {Fachada, Sarah and Bonatto, Daniele and Xie, Yupeng and Rondao Alface, Patrice and Teratani, Mehrdad and Lafruit, Gauthier},
-  booktitle = {2021 International Conference on 3D Immersion (IC3D)},
-  pages     = {1--6},
+      <pre id="bibtex-code"><code>@article{fachada2021lightfield,
+  title     = {Light Field Rendering for non-Lambertian Objects},
+  author    = {Fachada, Sarah and Bonatto, Daniele and Teratani, Mehrdad and Lafruit, Gauthier},
+  journal   = {Electronic Imaging},
+  volume    = {33},
+  number    = {2},
+  pages     = {54--1--54--8},
   year      = {2021},
-  publisher = {IEEE},
-  doi       = {10.1109/IC3D53758.2021.9687263},
+  publisher = {Society for Imaging Science &amp; Technology},
+  doi       = {10.2352/ISSN.2470-1173.2021.2.SDA-054},
 }
 
 @inproceedings{fachada2021polynomial,
@@ -354,16 +479,14 @@
   doi       = {10.1109/VCIP53242.2021.9675371},
 }
 
-@article{fachada2021lightfield,
-  title     = {Light Field Rendering for non-Lambertian Objects},
-  author    = {Fachada, Sarah and Bonatto, Daniele and Teratani, Mehrdad and Lafruit, Gauthier},
-  journal   = {Electronic Imaging},
-  volume    = {33},
-  number    = {2},
-  pages     = {54--1--54--8},
+@inproceedings{fachada2021nonlambertiandibr,
+  title     = {Depth Image-Based Rendering of Non-Lambertian Content in MPEG Immersive Video},
+  author    = {Fachada, Sarah and Bonatto, Daniele and Xie, Yupeng and Rondao Alface, Patrice and Teratani, Mehrdad and Lafruit, Gauthier},
+  booktitle = {2021 International Conference on 3D Immersion (IC3D)},
+  pages     = {1--6},
   year      = {2021},
-  publisher = {Society for Imaging Science &amp; Technology},
-  doi       = {10.2352/ISSN.2470-1173.2021.2.SDA-054},
+  publisher = {IEEE},
+  doi       = {10.1109/IC3D53758.2021.9687263},
 }</code></pre>
     </div>
   </section>
