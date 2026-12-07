@@ -70,12 +70,14 @@
       .paper-authors { min-height: 7em; }
     }
     .paper-tag { font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
-    .paper-tag a, .content a.text-link { color: #2563eb; text-decoration: underline; }
+    .paper-tag a, .content a.text-link { color: #2563eb !important; text-decoration: underline; }
     .abstract-text { font-size: 0.92rem; }
     .equation { overflow-x: auto; overflow-y: hidden; margin-bottom: 1.25rem; }
   </style>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 
+  <link rel="stylesheet" href="static/css/compare.css">
+  <script defer src="static/js/compare.js"></script>
 </head>
 <body>
 
@@ -284,13 +286,19 @@
 <section class="section" id="idea">
   <div class="container is-max-desktop content">
     <h2 class="title is-3 has-text-centered">From Depth Maps to Non-Lambertian Maps</h2>
+    <div class="columns is-vcentered">
+      <div class="column is-7">
     <p class="has-text-justified">Depth image-based rendering (DIBR) creates a new viewpoint by warping input views according to their depth. For a diffuse object, the displacement (<em>u</em>, <em>v</em>) of a pixel for a camera displacement (<em>x</em>, <em>y</em>) depends only on its depth <em>d</em> and the focal length <em>f</em>:</p>
     <div class="equation">\[ \frac{\partial u}{\partial x} = \frac{\partial v}{\partial y} = \frac{f}{d}, \qquad \frac{\partial u}{\partial y} = \frac{\partial v}{\partial x} = 0. \]</div>
     <p class="has-text-justified">Reflective and refractive objects break these relations: their features also depend on the shape of the object, its refraction index and the surrounding scene, and they follow curved paths in epipolar plane images (EPI). The three papers replace the depth of these objects by a <em>non-Lambertian map</em>, which describes how each pixel moves with the camera, without reconstructing the 3D scene.</p>
-    <figure class="has-text-centered">
-      <img src="static/images/paper/ei_epi.jpg" alt="Epipolar plane images of diffuse cards and of a crystal ball" style="width: 100%; max-width: 640px" loading="lazy">
+      </div>
+      <div class="column is-5">
+    <figure class="has-text-centered" style="margin: 0">
+      <img src="static/images/paper/ei_epi.jpg" alt="Epipolar plane images of diffuse cards and of a crystal ball" style="width: 100%; max-width: 420px" loading="lazy">
       <figcaption>Diffuse features (cards, dotted red) form straight lines in the EPI; non-Lambertian features (crystal ball, blue) do not.</figcaption>
     </figure>
+      </div>
+    </div>
     <div class="table-container">
       <table class="table is-narrow is-bordered" style="margin: 0 auto; width: auto">
         <thead><tr><th></th><th>Electronic Imaging 2021</th><th>VCIP 2021</th><th>IC3D 2021</th></tr></thead>
@@ -308,16 +316,18 @@
   <div class="container is-max-desktop content">
     <h2 class="title is-3 has-text-centered">Describing the Motion of Non-Lambertian Features</h2>
     <p class="has-text-justified">The method has three steps: detect the non-Lambertian objects, compute their maps, and render.</p>
-    <figure class="has-text-centered">
-      <img src="static/images/paper/ei_pipeline.png" alt="Detection, map estimation and rendering steps" style="width: 100%; max-width: 520px" loading="lazy">
-      <figcaption>The three steps and the cameras used in each of them.</figcaption>
-    </figure>
+    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; max-width: 700px; margin: 0 auto 1.5rem">
+      <figure style="flex: 1.75 1 0; min-width: 220px; margin: 0; text-align: center">
+        <img src="static/images/paper/ei_pipeline.png" alt="Detection, map estimation and rendering steps" style="width: 100%" loading="lazy">
+        <figcaption>The three steps and the cameras used in each of them.</figcaption>
+      </figure>
+      <figure style="flex: 0.87 1 0; min-width: 220px; margin: 0; text-align: center">
+        <img src="static/images/paper/ei_detection.jpg" alt="Partial derivatives and segmentation of a non-Lambertian object" style="width: 100%" loading="lazy">
+        <figcaption>(a) Non-Lambertian object, (b) partial derivatives, (c) segmentation from one constraint, (d) from the four derivatives.</figcaption>
+      </figure>
+    </div>
     <h3 class="title is-4">Detection</h3>
     <p class="has-text-justified">Features that do not satisfy the diffuse relations are detected as non-Lambertian. Three close cameras (a reference, one shifted horizontally and one vertically) give the four partial derivatives.</p>
-    <figure class="has-text-centered">
-      <img src="static/images/paper/ei_detection.jpg" alt="Partial derivatives and segmentation of a non-Lambertian object" style="width: 100%; max-width: 420px" loading="lazy">
-      <figcaption>(a) Non-Lambertian object, (b) partial derivatives, (c) segmentation from one constraint, (d) from the four derivatives.</figcaption>
-    </figure>
     <h3 class="title is-4">Maps</h3>
     <p class="has-text-justified">Derivatives only describe the motion locally. To cover larger camera movements, correspondences between distant views are used, with one of two models. The first is a <em>Bezier triangle</em> in the 4D light field, whose control points follow from three points and their derivatives:</p>
     <div class="equation">\[ P(s,t,u) = s^2 P_0 + t^2 P_1 + u^2 P_2 + 2st\,P_{01} + 2su\,P_{02} + 2tu\,P_{12}, \qquad s+t+u = 1. \]</div>
@@ -326,15 +336,7 @@
     <p class="has-text-justified">Rendering follows the Reference View Synthesizer (RVS), with the depth map replaced by these coefficients. The polynomial maps keep real-time rendering, while the Bezier maps need an iterative solver and take several seconds.</p>
     <h3 class="title is-4">Results</h3>
     <p class="has-text-justified">The methods are tested on the Stanford <em>Tarot and crystal ball</em> light field and on a synthetic scene with a refractive object, the <a href="https://zenodo.org/records/4488243" target="_blank" class="text-link">Transparent Magritte sequence</a>. A single input view is warped to the target position.</p>
-    <figure class="has-text-centered">
-      <img src="static/images/paper/ei_results_natural.jpg" alt="Views, EPI and error maps on the natural dataset" style="width: 100%; max-width: 900px" loading="lazy">
-      <figcaption>Natural dataset: synthesized views, EPI and error maps.</figcaption>
-    </figure>
-    <figure class="has-text-centered">
-      <img src="static/images/paper/ei_results_synthetic.jpg" alt="Views, EPI and error maps on the synthetic dataset" style="width: 100%; max-width: 900px" loading="lazy">
-      <figcaption>Synthetic dataset: synthesized views, EPI and error maps.</figcaption>
-    </figure>
-    <p class="has-text-justified">Depth maps only produce straight lines in the EPI. The polynomial maps give the lowest error and the most faithful EPI; the Bezier maps are noisier.</p>
+    <p class="has-text-justified">Depth maps only produce straight lines in the EPI. The polynomial maps give the lowest error and the most faithful EPI; the Bezier maps are noisier. <a href="#visual" class="text-link">Compare the images</a>.</p>
   </div>
 </section>
 
@@ -358,11 +360,7 @@
         </tbody>
       </table>
     </div>
-    <p class="has-text-justified">These values are at the resolution of the dataset. Evaluated at their own rendering resolution, NeRF and LLFF (1000×1000) and the shearlet transform (512×512) reach 24.93, 24.18 and 21.79 dB.</p>
-    <figure class="has-text-centered">
-      <img src="static/images/paper/vcip_comparison.jpg" alt="Central view, details and EPI for each method" style="width: 100%; max-width: 760px" loading="lazy">
-      <figcaption>Central view, zoomed details and reconstructed EPI for each method.</figcaption>
-    </figure>
+    <p class="has-text-justified">These values are at the resolution of the dataset. Evaluated at their own rendering resolution, NeRF and LLFF (1000×1000) and the shearlet transform (512×512) reach 24.93, 24.18 and 21.79 dB. <a href="#visual" class="text-link">Compare the images</a>.</p>
     <h3 class="title is-4">Degree of the polynomial</h3>
     <div class="table-container">
       <table class="table is-narrow is-bordered" style="margin: 0 auto; width: auto">
@@ -417,24 +415,115 @@
         </tbody>
       </table>
     </div>
-    <p class="has-text-justified">The best map depends on the object. Polynomial maps are best on the fully reflective and refractive balls. On the semi-reflections of Cadillac, ground truth depth scores higher, although the polynomial maps render the reflections on the car hood more consistently.</p>
-    <figure class="has-text-centered">
-      <img src="static/images/paper/ic3d_magritte.jpg" alt="Magritte details for each kind of map" style="width: 100%; max-width: 900px" loading="lazy">
-      <figcaption>Magritte Mirror (top) and Magritte Transparent (bottom).</figcaption>
-    </figure>
+    <p class="has-text-justified">The best map depends on the object. Polynomial maps are best on the fully reflective and refractive balls. On the semi-reflections of Cadillac, ground truth depth scores higher, although the polynomial maps render the reflections on the car hood more consistently. <a href="#visual" class="text-link">Compare the images</a>.</p>
     <p class="has-text-justified">A planar mirror behaves like a window onto objects behind it, so the depth of its surface causes ghosting. The apparent disparity, together with the physical depth of the mirror, solves this.</p>
     <figure class="has-text-centered">
       <img src="static/images/paper/ic3d_mirror_depth.jpg" alt="Ground truth and estimated depth maps of the mirror sequence" style="width: 100%; max-width: 420px" loading="lazy">
       <figcaption>Mirror: the geometry (a) differs from the perceived disparity (b).</figcaption>
     </figure>
-    <figure class="has-text-centered">
-      <img src="static/images/paper/ic3d_mirror.jpg" alt="Mirror details for each kind of map" style="width: 100%; max-width: 900px" loading="lazy">
-      <figcaption>Mirror sequence. Courtesy of InterDigital.</figcaption>
-    </figure>
-    <figure class="has-text-centered">
-      <img src="static/images/paper/ic3d_cadillac.jpg" alt="Cadillac details for each kind of map" style="width: 100%; max-width: 900px" loading="lazy">
-      <figcaption>Cadillac sequence. Courtesy of InterDigital.</figcaption>
-    </figure>
+  </div>
+</section>
+
+<section class="section" id="visual">
+  <div class="nl-wide">
+    <h2 class="title is-3 has-text-centered">Visual Results</h2>
+    <p class="has-text-centered mb-5">Move over an image to compare two methods, and choose the method shown on each side.</p>
+    <div class="nl-grid">
+      <div class="nl-compare" data-set="tarot">
+        <p class="nl-title">Tarot and crystal ball<br>(Electronic Imaging)</p>
+        <div class="nl-view">
+          <img class="nl-right" src="static/images/compare/tarot_poly.png" alt="Polynomial map">
+          <img class="nl-left" src="static/images/compare/tarot_gt.png" alt="Ground truth">
+          <span class="nl-line"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Tarot and crystal ball (Electronic Imaging): position of the slider">
+        </div>
+      </div>
+      <div class="nl-compare" data-set="torus">
+        <p class="nl-title">Transparent Magritte<br>(Electronic Imaging)</p>
+        <div class="nl-view">
+          <img class="nl-right" src="static/images/compare/torus_poly.png" alt="Polynomial map">
+          <img class="nl-left" src="static/images/compare/torus_gt.png" alt="Ground truth">
+          <span class="nl-line"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Transparent Magritte (Electronic Imaging): position of the slider">
+        </div>
+      </div>
+      <div class="nl-compare" data-set="vcip">
+        <p class="nl-title">Transparent Magritte<br>(VCIP)</p>
+        <div class="nl-view">
+          <img class="nl-right" src="static/images/compare/vcip_poly.png" alt="Polynomial map">
+          <img class="nl-left" src="static/images/compare/vcip_gt.png" alt="Ground truth">
+          <span class="nl-line"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Transparent Magritte (VCIP): position of the slider">
+        </div>
+      </div>
+      <div class="nl-compare" data-set="cadillac">
+        <p class="nl-title">Cadillac<br>(IC3D)</p>
+        <div class="nl-view">
+          <img class="nl-right" src="static/images/compare/cadillac1_poly.png" alt="Polynomial map">
+          <img class="nl-left" src="static/images/compare/cadillac1_gt.png" alt="Ground truth">
+          <span class="nl-line"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Cadillac (IC3D): position of the slider">
+        </div>
+      </div>
+      <div class="nl-compare" data-set="mirror">
+        <p class="nl-title">Mirror<br>(IC3D)</p>
+        <div class="nl-view">
+          <img class="nl-right" src="static/images/compare/mirror1_poly.png" alt="Polynomial map">
+          <img class="nl-left" src="static/images/compare/mirror1_gt.png" alt="Ground truth">
+          <span class="nl-line"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Mirror (IC3D): position of the slider">
+        </div>
+      </div>
+      <div class="nl-compare" data-set="magmirror">
+        <p class="nl-title">Magritte Mirror<br>(IC3D)</p>
+        <div class="nl-view">
+          <img class="nl-right" src="static/images/compare/magmirror_poly.png" alt="Polynomial map">
+          <img class="nl-left" src="static/images/compare/magmirror_gt.png" alt="Ground truth">
+          <span class="nl-line"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Magritte Mirror (IC3D): position of the slider">
+        </div>
+      </div>
+      <div class="nl-compare" data-set="magtrans">
+        <p class="nl-title">Magritte Transparent<br>(IC3D)</p>
+        <div class="nl-view">
+          <img class="nl-right" src="static/images/compare/magtrans_poly.png" alt="Polynomial map">
+          <img class="nl-left" src="static/images/compare/magtrans_gt.png" alt="Ground truth">
+          <span class="nl-line"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Magritte Transparent (IC3D): position of the slider">
+        </div>
+      </div>
+    </div>
+    <h3 class="title is-4 has-text-centered">Epipolar plane images</h3>
+    <div class="nl-grid epi">
+      <div class="nl-compare" data-set="tarot_epi">
+        <p class="nl-title">Tarot and crystal ball<br>(Electronic Imaging)</p>
+        <div class="nl-view" style="aspect-ratio: 170 / 75">
+          <img class="nl-right" src="static/images/compare/tarot_epi_poly.png" alt="Polynomial map">
+          <img class="nl-left" src="static/images/compare/tarot_epi_gt.png" alt="Ground truth">
+          <span class="nl-line"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Tarot and crystal ball (Electronic Imaging): position of the slider">
+        </div>
+      </div>
+      <div class="nl-compare" data-set="torus_epi">
+        <p class="nl-title">Transparent Magritte<br>(Electronic Imaging)</p>
+        <div class="nl-view" style="aspect-ratio: 190 / 72">
+          <img class="nl-right" src="static/images/compare/torus_epi_poly.png" alt="Polynomial map">
+          <img class="nl-left" src="static/images/compare/torus_epi_gt.png" alt="Ground truth">
+          <span class="nl-line"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Transparent Magritte (Electronic Imaging): position of the slider">
+        </div>
+      </div>
+      <div class="nl-compare" data-set="vcip_epi">
+        <p class="nl-title">Transparent Magritte<br>(VCIP)</p>
+        <div class="nl-view" style="aspect-ratio: 580 / 216">
+          <img class="nl-right" src="static/images/compare/vcip_epi_poly.png" alt="Polynomial map">
+          <img class="nl-left" src="static/images/compare/vcip_epi_gt.png" alt="Ground truth">
+          <span class="nl-line"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Transparent Magritte (VCIP): position of the slider">
+        </div>
+      </div>
+    </div>
+    <p class="has-text-centered is-size-7">Cadillac and Mirror sequences courtesy of InterDigital.</p>
   </div>
 </section>
 
