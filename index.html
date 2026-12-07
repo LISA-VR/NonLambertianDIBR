@@ -305,7 +305,7 @@
         <tbody>
           <tr><th>Non-Lambertian map</th><td>Bezier triangles or polynomials</td><td>polynomials of degree 1 to 3</td><td>polynomials of degree 1 to 3</td></tr>
           <tr><th>Studies</th><td>how to describe the pixel motion</td><td>which coefficients and precision are needed</td><td>the behaviour on MPEG-I test sequences</td></tr>
-          <tr><th>Compared with</th><td>depth maps, linear maps</td><td>NeRF, LLFF, shearlet transform</td><td>ground truth and estimated depth maps</td></tr>
+          <tr><th>Compared with</th><td>depth maps, linear maps</td><td><a href="https://github.com/bmild/nerf" target="_blank" class="text-link">NeRF</a>, <a href="https://github.com/Fyusion/LLFF" target="_blank" class="text-link">LLFF</a>, <a href="https://github.com/ygaostu/Shearlet-Transform-TensorFlow" target="_blank" class="text-link">shearlet transform</a></td><td>ground truth and estimated depth maps</td></tr>
         </tbody>
       </table>
     </div>
@@ -334,64 +334,16 @@
     <p class="has-text-justified">The second writes the pixel position as a <em>polynomial</em> of the camera position, solved from nine views by singular value decomposition:</p>
     <div class="equation">\[ (u,v) = \sum_{i+j \le 3} a_{ij}\, x^i y^j. \]</div>
     <p class="has-text-justified">Rendering follows the Reference View Synthesizer (RVS), with the depth map replaced by these coefficients. The polynomial maps keep real-time rendering, while the Bezier maps need an iterative solver and take several seconds.</p>
-    <h3 class="title is-4">Results</h3>
-    <p class="has-text-justified">The methods are tested on the Stanford <em>Tarot and crystal ball</em> light field and on a synthetic scene with a refractive object, the <a href="https://zenodo.org/records/4488243" target="_blank" class="text-link">Transparent Magritte sequence</a>. A single input view is warped to the target position.</p>
-    <p class="has-text-justified">Depth maps only produce straight lines in the EPI. The polynomial maps give the lowest error and the most faithful EPI; the Bezier maps are noisier. <a href="#visual" class="text-link">Compare the images</a>.</p>
   </div>
 </section>
 
 <section class="section" id="polynomials">
   <div class="container is-max-desktop content">
-    <h2 class="title is-3 has-text-centered">How Many Coefficients, and How Precise?</h2>
+    <h2 class="title is-3 has-text-centered">Polynomial Maps</h2>
     <p class="has-text-justified">A pixel (<em>u</em><sub>0</sub>, <em>v</em><sub>0</sub>) seen by the camera at (<em>x</em><sub>0</sub>, <em>y</em><sub>0</sub>) moves according to two polynomials of degree <em>n</em>:</p>
     <div class="equation">\[ u(x,y) = P_{u_0}(x-x_0,\, y-y_0) + u_0, \qquad v(x,y) = P_{v_0}(x-x_0,\, y-y_0) + v_0, \]</div>
     <div class="equation">\[ P_{u_0}(x,y) = \sum_{0 < i+j \le n} \alpha_{i,j}\, x^i y^j, \qquad P_{v_0}(x,y) = \sum_{0 < i+j \le n} \beta_{i,j}\, x^i y^j. \]</div>
     <p class="has-text-justified">The map is a generalized depth map: a diffuse object is the degree 1 case, while degrees 1, 2 and 3 need 4, 10 and 18 coefficients. They are only needed in the non-Lambertian areas.</p>
-    <h3 class="title is-4">Comparison with other methods</h3>
-    <p class="has-text-justified">The test scene is a 21×21 camera array with large baseline and refracted textures. From 5×5 input views, all the views of a 16×16 subset are synthesized. The mask restricts the PSNR to the non-Lambertian object.</p>
-    <div class="table-container">
-      <table class="table is-narrow is-bordered" style="margin: 0 auto; width: auto">
-        <thead><tr><th>Method (rendering resolution)</th><th>PSNR</th><th>PSNR (mask)</th><th>IV-PSNR</th><th>MS-SSIM</th></tr></thead>
-        <tbody>
-          <tr><th>Proposed</th><td><strong>25.05</strong></td><td><strong>20.74</strong></td><td><strong>33.94</strong></td><td><strong>0.9018</strong></td></tr>
-          <tr><th>NeRF</th><td>23.38</td><td>19.14</td><td>30.56</td><td>0.8264</td></tr>
-          <tr><th>LLFF</th><td>22.85</td><td>18.73</td><td>30.29</td><td>0.8135</td></tr>
-          <tr><th>Shearlet</th><td>20.93</td><td>19.60</td><td>27.34</td><td>0.7270</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="has-text-justified">These values are at the resolution of the dataset. Evaluated at their own rendering resolution, NeRF and LLFF (1000×1000) and the shearlet transform (512×512) reach 24.93, 24.18 and 21.79 dB. <a href="#visual" class="text-link">Compare the images</a>.</p>
-    <h3 class="title is-4">Degree of the polynomial</h3>
-    <div class="table-container">
-      <table class="table is-narrow is-bordered" style="margin: 0 auto; width: auto">
-        <thead><tr><th>Model</th><th>Coefficients</th><th>PSNR</th><th>PSNR (mask)</th><th>IV-PSNR</th><th>MS-SSIM</th></tr></thead>
-        <tbody>
-          <tr><th>Degree 3</th><td>18</td><td><strong>25.05</strong></td><td><strong>20.74</strong></td><td>33.94</td><td><strong>0.9018</strong></td></tr>
-          <tr><th>Degree 2</th><td>10</td><td>24.81</td><td>20.31</td><td><strong>34.11</strong></td><td>0.8944</td></tr>
-          <tr><th>Degree 1</th><td>4</td><td>24.38</td><td>19.87</td><td>33.17</td><td>0.8882</td></tr>
-          <tr><th>DIBR (depth)</th><td>1</td><td>23.64</td><td>17.47</td><td>31.68</td><td>0.8753</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="has-text-justified">Around 10 coefficients are enough for good quality: degree 3 is only slightly sharper than degree 2.</p>
-    <figure class="has-text-centered">
-      <img src="static/images/paper/vcip_degrees.jpg" alt="Details for degree 3, degree 2 and a reduced model" style="width: 100%; max-width: 520px" loading="lazy">
-      <figcaption>Details with degree 3, degree 2 and a 10-coefficient subset of degree 3 (model 2).</figcaption>
-    </figure>
-    <h3 class="title is-4">Quantization</h3>
-    <div class="table-container">
-      <table class="table is-narrow is-bordered" style="margin: 0 auto; width: auto">
-        <thead><tr><th>Bits per coefficient</th><th>32 (float)</th><th>16</th><th>10</th><th>8</th><th>6</th><th>4</th></tr></thead>
-        <tbody>
-          <tr><th>PSNR</th><td>25.05</td><td>25.05</td><td>25.06</td><td>24.96</td><td>24.12</td><td>21.70</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="has-text-justified">The coefficient maps can be stored on 10 bits without significant loss.</p>
-    <figure class="has-text-centered">
-      <img src="static/images/paper/vcip_quantization.jpg" alt="Details with 10, 8 and 6 bit coefficients" style="width: 100%; max-width: 520px" loading="lazy">
-      <figcaption>Details with coefficients quantized on 10, 8 and 6 bits.</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -403,30 +355,15 @@
       <img src="static/images/paper/ic3d_sequences.jpg" alt="The four test sequences" style="width: 100%; max-width: 560px" loading="lazy">
       <figcaption>Test sequences: glossy car and transparent showcase, planar and curved mirrors, reflective and refractive balls. (a), (b) courtesy of InterDigital.</figcaption>
     </figure>
-    <p class="has-text-justified">Three kinds of maps are compared: ground truth depth, depth estimated with IVDE, and polynomial maps for the non-Lambertian objects (one coefficient for Cadillac and Mirror, four for Magritte Mirror and eighteen for Magritte Transparent).</p>
-    <div class="table-container">
-      <table class="table is-narrow is-bordered" style="margin: 0 auto; width: auto">
-        <thead><tr><th>PSNR / IV-PSNR (dB)</th><th>Ground truth depth</th><th>Estimated depth</th><th>Polynomial maps</th></tr></thead>
-        <tbody>
-          <tr><th>Cadillac</th><td><strong>28.35</strong> / <strong>34.16</strong></td><td>20.40 / 24.90</td><td>26.43 / 32.07</td></tr>
-          <tr><th>Mirror</th><td>25.47 / 30.11</td><td><strong>26.40</strong> / <strong>32.34</strong></td><td>25.54 / 31.40</td></tr>
-          <tr><th>Magritte Transparent</th><td>30.66 / 36.92</td><td>25.18 / 31.68</td><td><strong>31.12</strong> / <strong>40.34</strong></td></tr>
-          <tr><th>Magritte Mirror</th><td>31.30 / 36.74</td><td>25.97 / 32.81</td><td><strong>33.76</strong> / <strong>41.64</strong></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="has-text-justified">The best map depends on the object. Polynomial maps are best on the fully reflective and refractive balls. On the semi-reflections of Cadillac, ground truth depth scores higher, although the polynomial maps render the reflections on the car hood more consistently. <a href="#visual" class="text-link">Compare the images</a>.</p>
-    <p class="has-text-justified">A planar mirror behaves like a window onto objects behind it, so the depth of its surface causes ghosting. The apparent disparity, together with the physical depth of the mirror, solves this.</p>
-    <figure class="has-text-centered">
-      <img src="static/images/paper/ic3d_mirror_depth.jpg" alt="Ground truth and estimated depth maps of the mirror sequence" style="width: 100%; max-width: 420px" loading="lazy">
-      <figcaption>Mirror: the geometry (a) differs from the perceived disparity (b).</figcaption>
-    </figure>
   </div>
 </section>
 
-<section class="section" id="visual">
-  <div class="nl-wide">
-    <h2 class="title is-3 has-text-centered">Visual Results</h2>
+<section class="section" id="results">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+  </div>
+  <div class="nl-wide mb-6" id="visual">
+    <h3 class="title is-4 has-text-centered">Visual results</h3>
     <p class="has-text-centered mb-5">Move over an image to compare two methods, and choose the method shown on each side.</p>
     <div class="nl-grid">
       <div class="nl-compare" data-set="tarot">
@@ -493,7 +430,7 @@
         </div>
       </div>
     </div>
-    <h3 class="title is-4 has-text-centered">Epipolar plane images</h3>
+    <h4 class="title is-5 has-text-centered">Epipolar plane images</h4>
     <div class="nl-grid epi">
       <div class="nl-compare" data-set="tarot_epi">
         <p class="nl-title">Tarot and crystal ball<br>(Electronic Imaging)</p>
@@ -523,7 +460,79 @@
         </div>
       </div>
     </div>
+    <p class="content has-text-centered">Code of the compared methods: <a href="https://github.com/bmild/nerf" target="_blank" class="text-link">NeRF</a>, <a href="https://github.com/Fyusion/LLFF" target="_blank" class="text-link">LLFF</a>, <a href="https://github.com/ygaostu/Shearlet-Transform-TensorFlow" target="_blank" class="text-link">shearlet transform</a> (community implementation), <a href="https://gitlab.com/mpeg-i-visual/rvs" target="_blank" class="text-link">RVS</a> for depth image-based rendering and <a href="https://gitlab.com/mpeg-i-visual/ivde" target="_blank" class="text-link">IVDE</a> for depth estimation.</p>
     <p class="has-text-centered is-size-7">Cadillac and Mirror sequences courtesy of InterDigital.</p>
+  </div>
+  <div class="container is-max-desktop content">
+    <h3 class="title is-4">Depth, linear, Bezier and polynomial maps</h3>
+    <p class="has-text-justified">The methods are tested on the Stanford <em>Tarot and crystal ball</em> light field and on a synthetic scene with a refractive object, the <a href="https://zenodo.org/records/4488243" target="_blank" class="text-link">Transparent Magritte sequence</a>. A single input view is warped to the target position.</p>
+    <p class="has-text-justified">Depth maps only produce straight lines in the EPI. The polynomial maps give the lowest error and the most faithful EPI; the Bezier maps are noisier.</p>
+
+    <h3 class="title is-4">Comparison with other methods</h3>
+    <p class="has-text-justified">The test scene is a 21×21 camera array with large baseline and refracted textures. From 5×5 input views, all the views of a 16×16 subset are synthesized. The mask restricts the PSNR to the non-Lambertian object.</p>
+    <div class="table-container">
+      <table class="table is-narrow is-bordered" style="margin: 0 auto; width: auto">
+        <thead><tr><th>Method</th><th>PSNR</th><th>PSNR (mask)</th><th>IV-PSNR</th><th>MS-SSIM</th></tr></thead>
+        <tbody>
+          <tr><th>Proposed</th><td><strong>25.05</strong></td><td><strong>20.74</strong></td><td><strong>33.94</strong></td><td><strong>0.9018</strong></td></tr>
+          <tr><th><a href="https://github.com/bmild/nerf" target="_blank" class="text-link">NeRF</a></th><td>23.38</td><td>19.14</td><td>30.56</td><td>0.8264</td></tr>
+          <tr><th><a href="https://github.com/Fyusion/LLFF" target="_blank" class="text-link">LLFF</a></th><td>22.85</td><td>18.73</td><td>30.29</td><td>0.8135</td></tr>
+          <tr><th><a href="https://github.com/ygaostu/Shearlet-Transform-TensorFlow" target="_blank" class="text-link">Shearlet</a></th><td>20.93</td><td>19.60</td><td>27.34</td><td>0.7270</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="has-text-justified">These values are at the resolution of the dataset. Evaluated at their own rendering resolution, NeRF and LLFF (1000×1000) and the shearlet transform (512×512) reach 24.93, 24.18 and 21.79 dB.</p>
+    <h3 class="title is-4">Degree of the polynomial</h3>
+    <div class="table-container">
+      <table class="table is-narrow is-bordered" style="margin: 0 auto; width: auto">
+        <thead><tr><th>Model</th><th>Coefficients</th><th>PSNR</th><th>PSNR (mask)</th><th>IV-PSNR</th><th>MS-SSIM</th></tr></thead>
+        <tbody>
+          <tr><th>Degree 3</th><td>18</td><td><strong>25.05</strong></td><td><strong>20.74</strong></td><td>33.94</td><td><strong>0.9018</strong></td></tr>
+          <tr><th>Degree 2</th><td>10</td><td>24.81</td><td>20.31</td><td><strong>34.11</strong></td><td>0.8944</td></tr>
+          <tr><th>Degree 1</th><td>4</td><td>24.38</td><td>19.87</td><td>33.17</td><td>0.8882</td></tr>
+          <tr><th><a href="https://gitlab.com/mpeg-i-visual/rvs" target="_blank" class="text-link">DIBR</a> (depth)</th><td>1</td><td>23.64</td><td>17.47</td><td>31.68</td><td>0.8753</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="has-text-justified">Around 10 coefficients are enough for good quality: degree 3 is only slightly sharper than degree 2.</p>
+    <figure class="has-text-centered">
+      <img src="static/images/paper/vcip_degrees.jpg" alt="Details for degree 3, degree 2 and a reduced model" style="width: 100%; max-width: 520px" loading="lazy">
+      <figcaption>Details with degree 3, degree 2 and a 10-coefficient subset of degree 3 (model 2).</figcaption>
+    </figure>
+    <h3 class="title is-4">Quantization</h3>
+    <div class="table-container">
+      <table class="table is-narrow is-bordered" style="margin: 0 auto; width: auto">
+        <thead><tr><th>Bits per coefficient</th><th>32 (float)</th><th>16</th><th>10</th><th>8</th><th>6</th><th>4</th></tr></thead>
+        <tbody>
+          <tr><th>PSNR</th><td>25.05</td><td>25.05</td><td>25.06</td><td>24.96</td><td>24.12</td><td>21.70</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="has-text-justified">The coefficient maps can be stored on 10 bits without significant loss.</p>
+    <figure class="has-text-centered">
+      <img src="static/images/paper/vcip_quantization.jpg" alt="Details with 10, 8 and 6 bit coefficients" style="width: 100%; max-width: 520px" loading="lazy">
+      <figcaption>Details with coefficients quantized on 10, 8 and 6 bits.</figcaption>
+    </figure>
+
+<h3 class="title is-4">MPEG-I test sequences</h3>
+    <p class="has-text-justified">Three kinds of maps are compared: ground truth depth, depth estimated with IVDE, and polynomial maps for the non-Lambertian objects (one coefficient for Cadillac and Mirror, four for Magritte Mirror and eighteen for Magritte Transparent).</p>
+    <div class="table-container">
+      <table class="table is-narrow is-bordered" style="margin: 0 auto; width: auto">
+        <thead><tr><th>PSNR / IV-PSNR (dB)</th><th>Ground truth depth</th><th>Estimated depth (<a href="https://gitlab.com/mpeg-i-visual/ivde" target="_blank" class="text-link">IVDE</a>)</th><th>Polynomial maps</th></tr></thead>
+        <tbody>
+          <tr><th>Cadillac</th><td><strong>28.35</strong> / <strong>34.16</strong></td><td>20.40 / 24.90</td><td>26.43 / 32.07</td></tr>
+          <tr><th>Mirror</th><td>25.47 / 30.11</td><td><strong>26.40</strong> / <strong>32.34</strong></td><td>25.54 / 31.40</td></tr>
+          <tr><th>Magritte Transparent</th><td>30.66 / 36.92</td><td>25.18 / 31.68</td><td><strong>31.12</strong> / <strong>40.34</strong></td></tr>
+          <tr><th>Magritte Mirror</th><td>31.30 / 36.74</td><td>25.97 / 32.81</td><td><strong>33.76</strong> / <strong>41.64</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="has-text-justified">The best map depends on the object. Polynomial maps are best on the fully reflective and refractive balls. On the semi-reflections of Cadillac, ground truth depth scores higher, although the polynomial maps render the reflections on the car hood more consistently.</p>
+    <p class="has-text-justified">A planar mirror behaves like a window onto objects behind it, so the depth of its surface causes ghosting. The apparent disparity, together with the physical depth of the mirror, solves this.</p>
+    <figure class="has-text-centered">
+      <img src="static/images/paper/ic3d_mirror_depth.jpg" alt="Ground truth and estimated depth maps of the mirror sequence" style="width: 100%; max-width: 420px" loading="lazy">
+      <figcaption>Mirror: the geometry (a) differs from the perceived disparity (b).</figcaption>
+    </figure>
   </div>
 </section>
 
